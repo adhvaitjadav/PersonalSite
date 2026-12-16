@@ -130,7 +130,7 @@ export const Experience = () => {
     >
       <SectionHeading
         heading="Experience"
-        content="The places I've worked and the stuff I've built along the way."
+        content="Where I've shipped, most recent first."
       />
 
       <div className="mx-auto max-w-2xl">

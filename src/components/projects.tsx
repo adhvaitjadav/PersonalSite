@@ -13,7 +13,7 @@ import { projectsData } from '@/lib/data';
 
 type TProject = (typeof projectsData)[number];
 
-const statusLabel: Record<TProject['status'], string> = {
+const statusLabel: Record<string, string> = {
   completed: 'Shipped',
   'in-development': 'Building',
   discontinued: 'Archived',
@@ -77,7 +77,7 @@ const ProjectModal = ({
                 alt={project.title}
                 fill
                 sizes="(max-width: 640px) 100vw, 45vw"
-                className="object-cover"
+                className="object-cover object-left-top"
                 priority
               />
             </motion.div>
@@ -268,8 +268,10 @@ export const Projects = () => {
     }
   };
 
-  const activeProject =
-    hoveredIndex !== null ? projectsData[hoveredIndex] : null;
+  const featured = projectsData[0];
+  const rest = projectsData.slice(1);
+
+  const activeProject = hoveredIndex !== null ? rest[hoveredIndex] : null;
 
   return (
     <section
@@ -285,15 +287,78 @@ export const Projects = () => {
       >
         <SectionHeading
           heading="Projects"
-          content="Stuff I've shipped. Hover to preview, click to explore."
+          content="Production work, not tutorials. Click anything for the full breakdown."
         />
       </motion.div>
 
       <div className="mx-auto max-w-5xl">
+        {/* Featured project */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          onClick={() => setSelected({ project: featured, index: 0 })}
+          className="border-border/60 hover:border-primary/40 bg-card group mb-10 grid cursor-pointer overflow-hidden rounded-3xl border transition-colors duration-300 md:grid-cols-5"
+        >
+          <div className="relative aspect-video overflow-hidden md:col-span-3 md:aspect-auto md:min-h-[320px]">
+            <Image
+              src={featured.cover}
+              alt={featured.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 60vw"
+              className="object-cover object-left-top transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
+          <div className="flex flex-col gap-4 p-6 sm:p-8 md:col-span-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="bg-primary text-primary-foreground rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-[0.13em]">
+                Latest · Featured
+              </span>
+              <span className="bg-muted text-muted-foreground rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.13em]">
+                via Orca Enterprises
+              </span>
+            </div>
+            <h3 className="group-hover:text-primary text-2xl font-black tracking-tight transition-colors sm:text-3xl">
+              {featured.title}
+            </h3>
+            <p className="text-muted-foreground text-[13px] leading-relaxed sm:text-sm">
+              {featured.shortDescription} I handled the architecture, code,
+              infrastructure and launch myself.
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {featured.technologies.slice(0, 6).map((tech) => (
+                <span
+                  key={tech}
+                  className="bg-muted/60 text-foreground/60 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+            <div className="mt-auto flex gap-2 pt-2">
+              <span className="bg-primary text-primary-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold">
+                Read case study <ArrowUpRight className="size-3.5" />
+              </span>
+              {featured.liveUrl && (
+                <a
+                  href={featured.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="border-border hover:bg-muted/60 inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-bold transition-colors"
+                >
+                  <ExternalLink className="size-3.5" /> Live
+                </a>
+              )}
+            </div>
+          </div>
+        </motion.div>
+
         <div className="relative flex gap-12">
           {/* Project list */}
           <div ref={listRef} className="flex-1">
-            {projectsData.map((project, index) => (
+            {rest.map((project, index) => (
               <motion.div
                 key={project.title}
                 ref={(el) => {
@@ -305,18 +370,18 @@ export const Projects = () => {
                 viewport={{ once: true }}
                 onMouseEnter={() => handleHover(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                onClick={() => setSelected({ project, index })}
+                onClick={() => setSelected({ project, index: index + 1 })}
                 className="border-border/40 hover:border-primary/20 group flex cursor-pointer items-center gap-3 border-b py-4 transition-colors duration-200 sm:gap-4 sm:py-5"
               >
                 {/* Index */}
                 <span className="text-muted-foreground/30 group-hover:text-primary/50 w-6 shrink-0 font-mono text-[10px] transition-colors duration-200 sm:w-7 sm:text-xs">
-                  {String(index + 1).padStart(2, '0')}
+                  {String(index + 2).padStart(2, '0')}
                 </span>
 
                 {/* Mobile thumbnail */}
                 <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg lg:hidden">
                   <Image
-                    src={project.cover}
+                    src={project.screenshots[0]}
                     alt={project.title}
                     fill
                     className="object-cover"
@@ -399,7 +464,7 @@ export const Projects = () => {
                   >
                     <div className="relative aspect-video w-full">
                       <Image
-                        src={activeProject.cover}
+                        src={activeProject.screenshots[0]}
                         alt={activeProject.title}
                         fill
                         className="object-cover"

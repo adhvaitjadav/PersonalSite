@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Lock, X } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -13,21 +12,18 @@ import { useSectionInView } from '@/hooks/use-section-in-view';
 
 const ROLES = [
   'Full-Stack Developer',
-  'Shopify Specialist',
-  'Founder & Builder',
+  'Shopify Developer',
+  'Founder @ Orca Enterprises',
 ];
 
 const STATS = [
-  { value: '9+', label: 'Projects Shipped' },
-  { value: '4+', label: 'Years Building' },
-  { value: '5+', label: 'Clients Served' },
+  { value: '10+', label: 'Production Builds' },
+  { value: '4+', label: 'Years Shipping' },
+  { value: '1', label: 'Agency Founded' },
 ];
 
 export const Intro = () => {
   const { ref } = useSectionInView('Home');
-  const [showCvModal, setShowCvModal] = useState(false);
-  const [cvCode, setCvCode] = useState('');
-  const [cvError, setCvError] = useState(false);
 
   // Typewriter
   const [roleIndex, setRoleIndex] = useState(0);
@@ -67,21 +63,6 @@ export const Intro = () => {
   }, [charCount, isDeleting, isPaused, roleIndex]);
 
   const displayedRole = ROLES[roleIndex].slice(0, charCount);
-
-  const handleCvDownload = () => {
-    if (cvCode === '2028') {
-      setCvError(false);
-      setShowCvModal(false);
-      setCvCode('');
-      const link = document.createElement('a');
-      link.href = '/Resume_AJ.pdf';
-      link.download = 'Resume_AJ.pdf';
-      link.click();
-    } else {
-      setCvError(true);
-    }
-  };
-
   return (
     <section
       ref={ref}
@@ -99,12 +80,26 @@ export const Intro = () => {
               src="/images/me.jpg"
               alt="AJ"
               fill
-              className="sm:scale-130 md:scale-135 -translate-x-1/4 scale-150 object-cover object-[12%_-10%]"
+              className="object-cover object-center"
+              sizes="(max-width: 640px) 96px, 144px"
               priority
             />
           </div>
-          <div className="border-background absolute bottom-1 right-1 size-2.5 rounded-full border-[1.5px] bg-emerald-500 sm:bottom-1.5 sm:right-1.5 sm:size-3" />
+          <div className="border-background bg-primary absolute bottom-1 right-1 size-2.5 rounded-full border-[1.5px] sm:bottom-1.5 sm:right-1.5 sm:size-3" />
         </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.05 }}
+        className="border-border/60 bg-muted/30 text-muted-foreground flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold"
+      >
+        <span className="relative flex size-2">
+          <span className="bg-primary absolute inline-flex size-full animate-ping rounded-full opacity-60" />
+          <span className="bg-primary relative inline-flex size-2 rounded-full" />
+        </span>
+        Open to new roles
       </motion.div>
 
       <motion.div
@@ -113,7 +108,7 @@ export const Intro = () => {
         transition={{ delay: 0.1 }}
         className="text-primary flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.3em] sm:text-xs"
       >
-        <span className="min-w-[14ch] text-center">{displayedRole}</span>
+        <span className="min-w-[22ch] text-center">{displayedRole}</span>
         <span className="animate-pulse opacity-70">|</span>
       </motion.div>
 
@@ -142,7 +137,7 @@ export const Intro = () => {
         .
         <br />
         <span className="text-muted-foreground text-lg font-medium tracking-normal sm:text-2xl md:text-3xl">
-          I turn ideas into real products.
+          I ship production commerce, end to end.
         </span>
       </motion.h1>
 
@@ -152,9 +147,25 @@ export const Intro = () => {
         transition={{ delay: 0.2 }}
         className="text-muted-foreground max-w-lg px-2 text-sm leading-relaxed sm:text-[15px]"
       >
-        Full-stack dev out of Calgary who loves building things that actually
-        work. React, Next.js, Node, Shopify, you name it. I figure it out and
-        ship it.
+        Full-stack developer in Calgary working remote and async. I just built{' '}
+        <a
+          href="https://kinetusbiolabs.ca"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground decoration-primary/40 hover:decoration-primary font-semibold underline underline-offset-4 transition-colors"
+        >
+          Kinetus BioLabs
+        </a>{' '}
+        from scratch through my studio{' '}
+        <a
+          href="https://orcaenterprises.ca"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground decoration-primary/40 hover:decoration-primary font-semibold underline underline-offset-4 transition-colors"
+        >
+          Orca Enterprises
+        </a>
+        . Next.js, TypeScript, Shopify, GraphQL and the Linux boxes they run on.
       </motion.p>
 
       <motion.div
@@ -165,17 +176,14 @@ export const Intro = () => {
       >
         <Button asChild size="lg">
           <Link href="#contact">
-            Let&apos;s talk <ArrowRight className="ml-2 size-4" />
+            Hire me <ArrowRight className="ml-2 size-4" />
           </Link>
         </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          className="hidden sm:flex"
-          onClick={() => setShowCvModal(true)}
-        >
-          <Lock className="mr-2 size-3.5" />
-          Resume
+        <Button variant="outline" size="lg" asChild>
+          <a href="/Resume_AJ.pdf" download="Adhvait_Jadav_Resume.pdf">
+            <Download className="mr-2 size-3.5" />
+            Resume
+          </a>
         </Button>
         <Button variant="outline" size="icon" asChild>
           <Link
@@ -218,82 +226,6 @@ export const Intro = () => {
           </div>
         ))}
       </motion.div>
-
-      {/* CV Password Modal */}
-      {showCvModal &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            onClick={() => {
-              setShowCvModal(false);
-              setCvCode('');
-              setCvError(false);
-            }}
-          >
-            <div className="bg-foreground/80 dark:bg-background/80 absolute inset-0 backdrop-blur-md" />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="bg-card border-border relative w-full max-w-sm overflow-hidden rounded-2xl border p-6 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                onClick={() => {
-                  setShowCvModal(false);
-                  setCvCode('');
-                  setCvError(false);
-                }}
-                className="hover:bg-muted/40 absolute right-3 top-3 rounded-lg p-1.5 transition-colors"
-              >
-                <X className="size-4" />
-              </button>
-
-              <div className="mb-5 flex items-center gap-3">
-                <div className="bg-primary/10 flex size-10 items-center justify-center rounded-xl">
-                  <Lock className="text-primary size-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold">Grab my resume</h3>
-                  <p className="text-muted-foreground text-xs">
-                    Drop the code and it&apos;s yours
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <input
-                  type="text"
-                  value={cvCode}
-                  onChange={(e) => {
-                    setCvCode(e.target.value);
-                    setCvError(false);
-                  }}
-                  onKeyDown={(e) => e.key === 'Enter' && handleCvDownload()}
-                  placeholder="Enter code"
-                  className={`bg-muted/30 w-full rounded-xl border px-4 py-3 text-center text-lg font-bold tracking-[0.5em] outline-none transition-all placeholder:text-sm placeholder:font-normal placeholder:tracking-normal ${
-                    cvError
-                      ? 'border-destructive/60 text-destructive'
-                      : 'focus:border-primary/50 border-border'
-                  }`}
-                  autoFocus
-                />
-                {cvError && (
-                  <p className="text-destructive text-center text-xs">
-                    Nope, wrong code. Try again.
-                  </p>
-                )}
-                <button
-                  onClick={handleCvDownload}
-                  className="bg-primary text-primary-foreground flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold tracking-wide transition-all duration-200 hover:opacity-90"
-                >
-                  <Download className="size-4" />
-                  Download
-                </button>
-              </div>
-            </motion.div>
-          </div>,
-          document.body
-        )}
     </section>
   );
 };
