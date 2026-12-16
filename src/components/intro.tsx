@@ -196,7 +196,7 @@ export const Intro = () => {
         </Button>
         <Button variant="outline" size="icon" asChild>
           <Link
-            href="https://github.com/Tweakforme"
+            href="https://github.com/adhvaitjadav"
             aria-label="Github"
             target="_blank"
           >

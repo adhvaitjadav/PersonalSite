@@ -246,7 +246,7 @@ export const projectsData = [
     ],
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'JavaScript', 'PHP'],
     liveUrl: 'https://www.advancedplumbingkamloops.ca',
-    githubUrl: 'https://github.com/Tweakforme/plumbingkamloops',
+    githubUrl: 'https://github.com/adhvaitjadav/plumbingkamloops',
     status: 'completed',
     type: 'client',
     keyFeatures: [
@@ -275,7 +275,7 @@ export const projectsData = [
     screenshots: ['/images/tesla/1.png', '/images/tesla/2.png'],
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'Dynamic Routing'],
     liveUrl: 'https://cars.theevstore.ca',
-    githubUrl: 'https://github.com/Tweakforme/Teslalistings',
+    githubUrl: 'https://github.com/adhvaitjadav/Teslalistings',
     status: 'completed',
     type: 'client',
     keyFeatures: [

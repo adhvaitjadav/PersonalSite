@@ -12,6 +12,6 @@ It showcases my work, experience, and skills as a full-stack web developer.
 Clone the repo and install dependencies:
 
 ```bash
-git clone https://github.com/Tweakforme/PersonalSite.git
+git clone https://github.com/adhvaitjadav/PersonalSite.git
 cd PersonalSite
 npm install
