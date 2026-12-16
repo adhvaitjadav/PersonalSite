@@ -4,7 +4,7 @@ export const Footer = () => {
       <p>
         &copy; {new Date().getFullYear()}{' '}
         <a
-          href="https://github.com/Tweakforme"
+          href="https://github.com/adhvaitjadav"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-primary font-medium transition-colors"

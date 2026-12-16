@@ -45,17 +45,17 @@ export const Contact = () => {
       viewport={{ once: true }}
     >
       <SectionHeading
-        heading="Say Hi"
+        heading="Let's Build Something"
         content={
           <>
-            Shoot me an email at{' '}
+            Hiring a developer or need something built? Email{' '}
             <Link
               href="mailto:adhvait.jadav@gmail.com"
               className="text-primary hover:underline"
             >
               adhvait.jadav@gmail.com
             </Link>{' '}
-            or use the form below. Either works.
+            or use the form. I usually reply within a day.
           </>
         }
       />

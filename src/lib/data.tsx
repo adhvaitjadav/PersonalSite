@@ -22,6 +22,79 @@ export const links = [
 
 export const projectsData = [
   {
+    title: 'Kinetus BioLabs',
+    description:
+      'Custom e-commerce platform for a Canadian research peptide supplier that I built from scratch through my agency Orca Enterprises. No Shopify and no template. It has a custom storefront, a catalogue of 50+ products, cart and checkout, an admin dashboard and batch-specific Certificate of Analysis (COA) documentation. I own it end to end from architecture and code to deployment, DNS, email and keeping it running.',
+    shortDescription:
+      'Full-stack e-commerce platform built from scratch with a storefront, catalogue, checkout, admin and COA docs.',
+    cover: '/images/kinetus/1.webp',
+    screenshots: ['/images/kinetus/1.webp', '/images/kinetus/2.webp'],
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Node.js',
+      'Vercel Blob',
+      'DigitalOcean',
+      'Cloudflare',
+      'SMTP2GO',
+    ],
+    liveUrl: 'https://kinetusbiolabs.ca',
+    githubUrl: null,
+    status: 'completed',
+    type: 'client',
+    keyFeatures: [
+      'Custom storefront with no themes or page builders',
+      '50+ product catalogue with categories, search, sorting and pagination',
+      'Cart and checkout flow built in-house',
+      'Admin dashboard for products and orders',
+      'Batch-referenced COA and third-party test report system',
+      'Age-verification gate and compliance-first UX',
+      'Next.js image optimization with blob-hosted media',
+      'Cloudflare DNS/CDN and SMTP2GO transactional email',
+    ],
+    challenge:
+      'A regulated niche where trust decides the sale. Buyers want proof of purity for every batch and the client needed full control over the catalogue without being locked into a SaaS platform.',
+    solution:
+      'Engineered a custom Next.js commerce stack with a product catalogue, cart and checkout and an admin dashboard. Built a documentation system that ties every unit to a batch reference and its test reports. Deployed it on Linux infrastructure I manage myself with Cloudflare in front and transactional email through SMTP2GO.',
+    impact:
+      "Live in production and taking orders across Canada. The client owns the whole platform and isn't tied to a SaaS vendor or theme marketplace.",
+  },
+  {
+    title: 'Orca Enterprises',
+    description:
+      'My web development studio. I founded it to build custom e-commerce platforms and fast storefronts for businesses. I run the full cycle myself from discovery and scoping through design, development, deployment and ongoing support. The studio site is a Next.js build with a project calculator, service breakdowns and a portfolio of shipped client work.',
+    shortDescription:
+      'My own dev studio. Shopify and custom Next.js builds for real clients from scope to launch.',
+    cover: '/images/orca/1.webp',
+    screenshots: ['/images/orca/2.webp', '/images/orca/1.webp'],
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Shopify',
+      'Cloudflare',
+    ],
+    liveUrl: 'https://orcaenterprises.ca',
+    githubUrl: null,
+    status: 'completed',
+    type: 'personal',
+    keyFeatures: [
+      'Agency site built and deployed in Next.js',
+      'Interactive project cost calculator',
+      'Portfolio of shipped client work (Kinetus, Furtraits, Hodder)',
+      'Clear service packages and delivery process',
+      'Mobile-first and performance-tuned behind Cloudflare',
+    ],
+    challenge:
+      'Turning freelance work into a real business. That meant finding clients, scoping fixed-price work and delivering production platforms without a team to hand tasks off to.',
+    solution:
+      'Built the studio brand and site, set up a repeatable discovery to launch process and shipped every client project end to end while working remote and async.',
+    impact:
+      'A steady pipeline of production client work led by the Kinetus BioLabs platform.',
+  },
+  {
     title: 'Furtraits',
     description:
       'My own pet portrait business. I built the brand, storefront, checkout, and order flow myself and launched it this year. Custom digital and physical pet portraits shipped to customers. Planning to run paid ads on TikTok, Meta, and Google to scale it up.',
@@ -38,7 +111,7 @@ export const projectsData = [
     ],
     liveUrl: 'https://www.furtraits.com',
     githubUrl: null,
-    status: 'in-development',
+    status: 'completed',
     type: 'personal',
     keyFeatures: [
       'Custom Shopify storefront',
@@ -56,37 +129,39 @@ export const projectsData = [
       'Live and taking orders. Acquisition campaigns planned to launch soon.',
   },
   {
-    title: 'Chilly Moose',
+    title: 'Hodder Employee Portal',
     description:
-      'Shopify e-commerce store for Chilly Moose, built collaboratively in a developer cohort. Focused on storefront design, product page optimization, and seamless shopping experience.',
+      'Internal workforce platform for Hodder Construction at employee.hodder.ca. Employees clock in and out and log hours while managers handle staff, approvals and payroll reports. Built full-stack with role-based access control and automated PDF reporting.',
     shortDescription:
-      'Shopify store built in a developer cohort with custom theme work and storefront optimization.',
-    cover: '/images/chillymoose/1.png',
-    screenshots: ['/images/chillymoose/1.png'],
+      'Full-stack workforce and time-tracking portal with RBAC and automated PDF reporting.',
+    cover: '/images/employee/1.webp',
+    screenshots: ['/images/employee/1.webp', '/images/employee/2.webp'],
     technologies: [
-      'Shopify',
-      'Liquid',
-      'JavaScript',
-      'CSS',
-      'Theme Customization',
+      'React',
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+      'Tailwind CSS',
+      'DigitalOcean',
     ],
-    liveUrl: 'https://chillymoose.ca',
+    liveUrl: null,
     githubUrl: null,
     status: 'completed',
     type: 'client',
     keyFeatures: [
-      'Custom Shopify theme development',
-      'Product page optimization',
-      'Responsive storefront design',
-      'Collaborative development in cohort',
-      'Performance-optimized shopping experience',
+      'Role-based access control (employee / manager / admin)',
+      'Clock in/out and real-time hours tracking',
+      'Automated weekly PDF timesheet reports',
+      'Digital signature capture',
+      'Employee profile management',
+      'Automated database backups',
     ],
     challenge:
-      'Building a polished, conversion-optimized Shopify store collaboratively with another developer while maintaining consistent code quality.',
+      'Payroll ran on paper timesheets and manual data entry which was slow, error-prone and hard to audit.',
     solution:
-      'Leveraged Shopify Liquid templating with custom CSS and JavaScript for a cohesive shopping experience, with structured code reviews in the cohort.',
+      'Architected a React + Node.js + PostgreSQL portal with RBAC, signed digital timesheets and server-side PDF generation. It runs on a DigitalOcean Linux box I maintained.',
     impact:
-      'Delivered a professional e-commerce storefront that drives conversions with fast load times and intuitive navigation.',
+      'Replaced paper timesheets with a self-serve portal and cut the admin time spent on payroll reporting.',
   },
   {
     title: 'Hodder Construction',
@@ -171,7 +246,7 @@ export const projectsData = [
     ],
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'JavaScript', 'PHP'],
     liveUrl: 'https://www.advancedplumbingkamloops.ca',
-    githubUrl: 'https://github.com/Tweakforme/plumbingkamloops',
+    githubUrl: 'https://github.com/adhvaitjadav/plumbingkamloops',
     status: 'completed',
     type: 'client',
     keyFeatures: [
@@ -200,7 +275,7 @@ export const projectsData = [
     screenshots: ['/images/tesla/1.png', '/images/tesla/2.png'],
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'Dynamic Routing'],
     liveUrl: 'https://cars.theevstore.ca',
-    githubUrl: 'https://github.com/Tweakforme/Teslalistings',
+    githubUrl: 'https://github.com/adhvaitjadav/Teslalistings',
     status: 'completed',
     type: 'client',
     keyFeatures: [
@@ -220,57 +295,19 @@ export const projectsData = [
       'Provided streamlined Tesla shopping experience with detailed vehicle information and mobile-optimized interface.',
   },
   {
-    title: 'Employee Timesheet App',
-    description:
-      'Internal Express.js dashboard for employee time tracking with automated Excel reporting and dynamic employee management.',
-    shortDescription:
-      'Internal React + Node.js dashboard for job tracking, export to PDF, and database backup.',
-    cover: '/images/employee/1.webp',
-    screenshots: ['/images/employee/1.webp', '/images/employee/2.webp'],
-    technologies: [
-      'Express.js',
-      'React',
-      'Node.js',
-      'MySQL',
-      'Tailwind CSS',
-      'Excel.js',
-    ],
-    liveUrl: null,
-    githubUrl: null,
-    status: 'completed',
-    type: 'client',
-    keyFeatures: [
-      'Employee clock in/out functionality',
-      'Dynamic timesheet logging',
-      'Automated weekly Excel generation',
-      'Employee bio management system',
-      'Digital signature integration',
-      'Real-time hours tracking',
-      'Weekly report automation',
-      'Employee profile updates',
-    ],
-    challenge:
-      'Creating a comprehensive time tracking system that automates payroll reporting while maintaining accurate employee records.',
-    solution:
-      'Built Express.js backend with React frontend, integrated Excel generation for weekly reports with employee signatures and dynamic profile management.',
-    impact:
-      'Streamlined employee time tracking and payroll processing with automated weekly reporting and reduced administrative overhead.',
-  },
-  {
     title: 'The EV Store',
     description:
-      'Full-scale MERN stack e-commerce platform for Tesla parts with advanced inventory management.',
+      'Full-stack e-commerce and inventory platform for Tesla parts with 500+ SKUs, real-time search filtering and Stripe payments.',
     shortDescription:
       'Full e-commerce store selling Tesla parts with 500+ products and integrated payment processing.',
     cover: '/images/evstore/1.png',
     screenshots: ['/images/evstore/1.png', '/images/evstore/2.png'],
     technologies: [
+      'Next.js',
       'MongoDB',
-      'Express.js',
-      'React',
       'Node.js',
-      'Medusa',
       'Stripe',
+      'Medusa',
       'ShipStation',
     ],
     liveUrl: null,
@@ -324,154 +361,193 @@ export const projectsData = [
 
 export const experiencesData: Experience[] = [
   {
-    title: 'Shopify Support Specialist',
-    company: 'Shopify, Remote',
+    title: 'Founder & Lead Full-Stack Developer',
+    company: 'Orca Enterprises, Calgary AB (Remote)',
     description:
-      "Supported Shopify merchants globally on storefront, checkout, Liquid, payments, and app issues with consistently high CSAT using AI-assisted workflows. Built and shipped two internal tools during Shopify's 3-day Hack-days — one deployed across the entire advisor team. Onboarded new team members through AI-assisted workflows and tooling best practices.",
-    period: 'Jul 2025 – Present',
+      'Founded a web development studio that designs, builds and deploys custom e-commerce platforms and storefronts. I own every project end to end from scoping and architecture to code, deployment, DNS, email and post-launch support. I work fully async with clients through written specs, recorded walkthroughs and frequent preview builds.',
+    period: '2026 – Present',
     technologies: [
+      'Next.js',
+      'TypeScript',
+      'React',
+      'Node.js',
       'Shopify',
-      'Liquid',
-      'Shopify Apps',
-      'AI Tooling',
-      'ChatGPT',
-      'Claude',
-      'Hydrogen (exposure)',
+      'DigitalOcean',
+      'Cloudflare',
+      'SMTP2GO',
     ],
     projects: [
       {
-        name: 'Dark Mode for Shopify Admin',
+        name: 'Kinetus BioLabs',
         summary:
-          'Internal theme toggle built during Hack-days and adopted across the team.',
+          'Custom full-stack e-commerce platform with storefront, catalogue, checkout, admin and batch COA docs.',
+      },
+      {
+        name: 'Orca Studio Site',
+        summary: 'Agency site with a project calculator and portfolio.',
+      },
+    ],
+  },
+  {
+    title: 'Technical & Support Specialist',
+    company: 'Shopify, Remote',
+    description:
+      'In the platform every day debugging storefront rendering bugs, Liquid theme conflicts, Storefront and Admin GraphQL API errors, webhook failures and payment gateway integrations for high-volume merchants. I also build internal tools. I engineered "Smiley" which is a React + BigQuery analytics dashboard now used daily by multiple internal teams. I also shipped two Hack Days projects and one of them was rolled out to the whole advisor team.',
+    period: 'Jul 2025 – Present',
+    technologies: [
+      'React',
+      'BigQuery',
+      'GraphQL',
+      'Liquid',
+      'Webhooks',
+      'Claude Code',
+      'Internal Tooling',
+    ],
+    projects: [
+      {
+        name: '"Smiley" Analytics Dashboard',
+        summary:
+          'React dashboard on BigQuery + Google Sheets showing real-time resolution metrics, adopted daily by multiple teams.',
       },
       {
         name: 'AI Advisor Swarm',
         summary:
-          'Autonomous agent deployed across the entire Shopify advisor team — drafts merchant replies, surfaces account history, and retrieves Help Center articles live during chats.',
+          'Hack Days agent deployed team-wide. It drafts replies, surfaces account history and pulls Help Center articles live.',
+      },
+      {
+        name: 'Admin Dark Mode',
+        summary: 'Hack Days theme toggle adopted across the team.',
       },
     ],
   },
   {
-    title: 'Full Stack Web Developer',
+    title: 'Founder & Shopify Developer',
+    company: 'Furtraits, Remote',
+    description:
+      'My own direct-to-consumer brand. I designed, built and launched a custom pet portrait store on Shopify with a custom photo upload flow, checkout UX and automated fulfillment pipelines.',
+    period: '2026',
+    technologies: ['Shopify', 'Liquid', 'JavaScript', 'Online Store 2.0'],
+    projects: [],
+  },
+  {
+    title: 'Full-Stack Web Developer',
     company: 'Hodder Construction, Kamloops BC',
     description:
-      'Led full-stack development for multiple production-grade web projects. Please find the projects below.',
-    period: 'Sep 2024 – Feb 2026',
+      'Sole developer owning the full SDLC from requirements to Linux deployment. I built an internal workforce platform, e-commerce and inventory systems, REST APIs and automated backup and PDF pipelines. I also refactored legacy sites into modular React + Tailwind components which cut average page load times by 40%.',
+    period: 'Jul 2024 – Jul 2025',
     technologies: [
       'React',
-      'Node.js',
-      'PHP',
-      'MySQL',
-      'PostgreSQL',
-      'Strapi',
       'Next.js',
+      'Node.js',
+      'PostgreSQL',
+      'MongoDB',
+      'Stripe',
       'Tailwind CSS',
       'DigitalOcean',
-      'WordPress',
     ],
     projects: [
       {
-        name: 'Advanced Plumbing',
+        name: 'Employee Portal',
         summary:
-          'Static site (HTML, CSS, JS, PHP) hosted on DigitalOcean. Integrated reCAPTCHA, SSL, and PDF form submission.',
+          'React + Node + PostgreSQL workforce platform with RBAC and PDF reporting.',
       },
       {
-        name: 'Digital Timesheet App',
-        summary:
-          'Internal dashboard built with Node.js, React, and MySQL for job logging, PDF exports, and backups.',
-      },
-      {
-        name: 'EVStore',
-        summary:
-          'Tesla parts e-commerce platform using Next.js, Strapi, PostgreSQL, Stripe, and CI/CD deployment.',
+        name: 'EV Store',
+        summary: 'Next.js + MongoDB + Stripe commerce for 500+ SKUs.',
       },
       {
         name: 'Rentals Kamloops',
-        summary:
-          'WordPress property listing site with Estatik plugin and PDF forms.',
+        summary: 'Property listing platform with PDF forms.',
       },
       {
-        name: 'Hodder Construction',
-        summary:
-          'Full-stack PHP site with Tailwind CSS, Git versioning, and automated deployment pipelines.',
+        name: 'Advanced Plumbing',
+        summary: 'Next.js rebuild with SEO and secure forms.',
       },
     ],
   },
   {
-    title: 'Founder & Developer',
-    company: 'Furtraits, Remote',
-    description:
-      'My own business. Built furtraits.com from the ground up, a pet portrait brand selling digital and physical products. Handled the brand, storefront, checkout, and order flow myself. Currently running paid ads on TikTok, Meta, and Google to grow it.',
-    period: '2026 – Present',
-    technologies: [
-      'Shopify',
-      'Liquid',
-      'JavaScript',
-      'TikTok Ads',
-      'Meta Ads',
-      'Google Ads',
-    ],
-    projects: [],
-  },
-  {
-    title: 'Shopify Developer',
-    company: 'Chilly Moose, Remote',
-    description:
-      'Worked as part of a developer cohort for Chilly Moose, collaborating closely with another developer to design, build, and customize their Shopify storefront. Implemented theme customizations, optimized product pages, and contributed to overall storefront architecture and UX.',
-    period: 'Oct 2025 – Feb 2026',
-    technologies: [
-      'Shopify',
-      'Liquid',
-      'JavaScript',
-      'CSS',
-      'Theme Customization',
-    ],
-    projects: [
-      {
-        name: 'Chilly Moose Store',
-        summary:
-          'Full Shopify storefront build with custom theme work and product page optimization.',
-      },
-    ],
-  },
-  {
-    title: 'Technical Support Specialist',
-    company: 'Teleperformance (Apple Support), Remote',
-    description:
-      'Supported Apple customers via Safeview and CRM systems. Resolved hardware/software issues across iPhones, iPads, and Macs. Promoted to Mac Specialist.',
-    period: 'Oct 2023 – Aug 2024',
-    technologies: ['Apple Ecosystem', 'Customer Support', 'Safeview', 'CRM'],
-    projects: [],
-  },
-  {
-    title: 'Intern Web Developer',
+    title: 'Web Developer Intern',
     company: 'Raven Reads, Kamloops BC',
     description:
-      'Built responsive UIs, customized Shopify themes, added 100+ products, and launched marketing pages. Contributed to QA testing and live support.',
+      'Built reusable Liquid sections and custom JS/CSS components on Shopify Dawn, migrated 100+ SKUs with complex variant schemas and ran QA testing.',
     period: 'Feb 2023 – Sep 2023',
-    technologies: ['Shopify', 'HTML5', 'CSS3', 'JavaScript', 'QA', 'Agile'],
+    technologies: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
     projects: [],
   },
+];
+
+export const stackGroups = [
   {
-    title: 'Freelance Developer',
-    company: 'Self-employed, Remote',
-    description:
-      'Created scalable web applications and e-commerce platforms for clients with full ownership of design, frontend, backend, and deployment.',
-    period: '2022 – Present',
-    technologies: ['Next.js', 'MongoDB', 'Stripe', 'TypeScript', 'Tailwind'],
-    projects: [],
+    label: 'Frontend',
+    items: ['React', 'Next.js', 'TypeScript', 'Remix', 'Tailwind CSS', 'Sass'],
+  },
+  {
+    label: 'Shopify & Commerce',
+    items: [
+      'Liquid / OS 2.0',
+      'Storefront & Admin GraphQL',
+      'Checkout UI Extensions',
+      'Shopify Functions',
+      'Custom Apps',
+      'Webhooks',
+      'Metafields',
+      'Stripe',
+    ],
+  },
+  {
+    label: 'Backend & Data',
+    items: [
+      'Node.js',
+      'Express',
+      'NestJS',
+      'Python',
+      'PostgreSQL',
+      'MongoDB',
+      'Prisma',
+      'BigQuery',
+    ],
+  },
+  {
+    label: 'Infra & Tooling',
+    items: [
+      'DigitalOcean (Linux)',
+      'AWS',
+      'Vercel',
+      'Cloudflare',
+      'Docker',
+      'CI/CD',
+      'Claude Code',
+      'Codex',
+    ],
+  },
+] as const;
+
+export const workPrinciples = [
+  {
+    title: 'Async by default',
+    body: "I've worked remotely for years and I write things down. Specs, PR descriptions, decision logs and Loom walkthroughs keep everyone in the loop across time zones.",
+  },
+  {
+    title: 'Repo to production',
+    body: 'I take work from the schema all the way to the UI and DNS. I run my own Linux servers, Cloudflare and email infrastructure so I see things through past "it works on my machine".',
+  },
+  {
+    title: 'Commerce is my home turf',
+    body: 'Liquid themes, GraphQL APIs, checkout and custom Next.js storefronts. I debug the Shopify platform daily and build on it with Orca.',
+  },
+  {
+    title: 'AI-accelerated, not AI-dependent',
+    body: 'I use Claude Code and Codex to move faster but I still read every line I ship and know why it is there.',
   },
 ] as const;
 
 export const skillsData = [
   { icon: <Icons.html className="size-12" />, name: 'HTML' },
   { icon: <Icons.css className="size-12" />, name: 'CSS' },
-  { icon: <Icons.sass className="size-12" />, name: 'Sass' },
   { icon: <Icons.tailwind className="size-12" />, name: 'Tailwind' },
   { icon: <Icons.javascript className="size-12" />, name: 'JavaScript' },
   { icon: <Icons.typescript className="size-12" />, name: 'TypeScript' },
   { icon: <Icons.react className="size-12" />, name: 'React' },
-  { icon: <Icons.redux className="size-12" />, name: 'Redux' },
   { icon: <Icons.nextjs className="size-12" />, name: 'Next.js' },
   { icon: <Icons.nestjs className="size-12" />, name: 'NestJS' },
   { icon: <Icons.prisma className="size-12" />, name: 'Prisma' },

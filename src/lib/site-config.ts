@@ -1,12 +1,17 @@
 import { env } from '@/env.mjs';
 
 export const siteConfig = {
-  title: 'Adhvait Jadav | Full-Stack developer',
+  title: 'Adhvait Jadav (AJ) | Full-Stack & Shopify Developer',
   description:
-    "Hello, I'm Adhvait. I am full-stack developer based  in Canada. I enjoy building sites and apps. My focus is React (Next.js).",
+    'Adhvait Jadav (AJ) is a full-stack and Shopify developer in Calgary (open to remote, hybrid or on-site) building custom e-commerce platforms with Next.js, TypeScript, GraphQL, and Liquid. Founder of Orca Enterprises.',
   keywords: [
     'Adhvait Jadav',
     'Full-stack developer',
+    'Shopify developer',
+    'Remote developer',
+    'E-commerce developer',
+    'Orca Enterprises',
+    'Calgary',
     'Canada',
     'React',
     'Next.js',
