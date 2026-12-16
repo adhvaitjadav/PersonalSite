@@ -5,7 +5,45 @@ import { motion } from 'framer-motion';
 import { SectionHeading } from '@/components/section-heading';
 import { Skills } from '@/components/skills';
 import { useSectionInView } from '@/hooks/use-section-in-view';
-import { workPrinciples } from '@/lib/data';
+
+const Hl = ({ children }: { children: React.ReactNode }) => (
+  <span className="text-foreground font-semibold">{children}</span>
+);
+
+const journey = [
+  {
+    label: 'How I got here',
+    body: (
+      <>
+        I got into development building custom Shopify themes and storefronts
+        for e-commerce brands. From there I moved into full-stack work as the
+        sole developer at <Hl>Hodder Construction</Hl> where I owned everything
+        from a React and Node.js employee portal to an online store, client web
+        apps and the Linux servers behind them.
+      </>
+    ),
+  },
+  {
+    label: 'At Shopify',
+    body: (
+      <>
+        I&apos;m part of the team at <Hl>Shopify</Hl> where I dig into complex
+        production storefront and API issues for merchants and build internal
+        analytics tools that teams across the company use every day.
+      </>
+    ),
+  },
+  {
+    label: 'Client work',
+    body: (
+      <>
+        Through <Hl>Orca Enterprises</Hl> I build custom storefronts and
+        full-stack platforms for clients. The latest is a ground-up e-commerce
+        store and admin system for <Hl>Kinetus BioLabs</Hl>.
+      </>
+    ),
+  },
+];
 
 export const About = () => {
   const { ref } = useSectionInView('About');
@@ -21,52 +59,34 @@ export const About = () => {
     >
       <SectionHeading heading="About Me" />
 
-      <div className="mt-4 max-w-2xl space-y-4 text-center">
-        <p className="text-muted-foreground text-sm leading-relaxed sm:text-[15px]">
-          I&apos;m AJ, a full-stack developer based in Calgary. I build
-          e-commerce for a living. That means custom Next.js platforms like{' '}
-          <span className="text-foreground font-semibold">Kinetus BioLabs</span>
-          , Shopify stores and the internal tools that keep teams running. I
-          started{' '}
-          <span className="text-foreground font-semibold">
-            Orca Enterprises
-          </span>{' '}
-          so I could take projects from the first call to production myself. At
-          Shopify I work in the platform every day and build internal tooling
-          that multiple teams now rely on.
+      <div className="mt-2 w-full max-w-2xl">
+        <p className="font-heading mx-auto max-w-xl text-center text-xl font-black leading-snug tracking-tight sm:text-2xl">
+          I like building things that are{' '}
+          <span className="text-primary">fast</span> and{' '}
+          <span className="text-primary">clean</span> and solve real problems
+          without overcomplicating the stack.
         </p>
-        <p className="text-muted-foreground text-sm leading-relaxed sm:text-[15px]">
-          I do my best work remote and async. Give me a clear problem and a repo
-          and I&apos;ll come back with something shipped and documented. I like
-          doing things properly instead of taking shortcuts.
-        </p>
-        <p className="text-muted-foreground text-sm leading-relaxed sm:text-[15px]">
-          Off the keyboard I like to travel, play games, lift and watch UFC.
-        </p>
-      </div>
 
-      {/* How I work */}
-      <div className="mt-12 grid w-full max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2">
-        {workPrinciples.map((p, i) => (
-          <motion.div
-            key={p.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.06 * i }}
-            viewport={{ once: true }}
-            className="border-border/60 hover:border-primary/30 bg-card/40 rounded-2xl border p-5 text-left transition-colors"
-          >
-            <div className="text-primary mb-2 font-mono text-[10px] font-black uppercase tracking-[0.2em]">
-              {String(i + 1).padStart(2, '0')} · How I work
-            </div>
-            <h3 className="mb-1.5 text-[15px] font-extrabold tracking-tight">
-              {p.title}
-            </h3>
-            <p className="text-muted-foreground text-[13px] leading-relaxed">
-              {p.body}
-            </p>
-          </motion.div>
-        ))}
+        <ol className="border-border/60 relative mt-10 space-y-8 border-l pl-6 text-left sm:pl-8">
+          {journey.map((step) => (
+            <li key={step.label} className="relative">
+              <span className="bg-background border-primary absolute left-[-31px] top-1 size-3 rounded-full border-2 sm:left-[-39px]" />
+              <p className="text-primary mb-1.5 text-[10px] font-black uppercase tracking-[0.18em]">
+                {step.label}
+              </p>
+              <p className="text-muted-foreground text-sm leading-relaxed sm:text-[15px]">
+                {step.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <p className="text-muted-foreground mt-10 text-center text-sm leading-relaxed sm:text-[15px]">
+          I&apos;ve worked remotely for years and thrive in environments with
+          high ownership and room to ship. Away from the keyboard you&apos;ll
+          mostly find me lifting at the local gym, travelling, gaming or
+          watching UFC.
+        </p>
       </div>
 
       <Skills />

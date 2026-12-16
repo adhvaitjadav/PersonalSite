@@ -522,25 +522,6 @@ export const stackGroups = [
   },
 ] as const;
 
-export const workPrinciples = [
-  {
-    title: 'Async by default',
-    body: "I've worked remotely for years and I write things down. Specs, PR descriptions, decision logs and Loom walkthroughs keep everyone in the loop across time zones.",
-  },
-  {
-    title: 'Repo to production',
-    body: 'I take work from the schema all the way to the UI and DNS. I run my own Linux servers, Cloudflare and email infrastructure so I see things through past "it works on my machine".',
-  },
-  {
-    title: 'Commerce is my home turf',
-    body: 'Liquid themes, GraphQL APIs, checkout and custom Next.js storefronts. I debug the Shopify platform daily and build on it with Orca.',
-  },
-  {
-    title: 'AI-accelerated, not AI-dependent',
-    body: 'I use Claude Code and Codex to move faster but I still read every line I ship and know why it is there.',
-  },
-] as const;
-
 export const skillsData = [
   { icon: <Icons.html className="size-12" />, name: 'HTML' },
   { icon: <Icons.css className="size-12" />, name: 'CSS' },
