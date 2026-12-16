@@ -19,7 +19,7 @@ const ROLES = [
 const STATS = [
   { value: '10+', label: 'Production Builds' },
   { value: '4+', label: 'Years Shipping' },
-  { value: '1', label: 'Agency Founded' },
+  { value: '404', label: 'Excuses Found' },
 ];
 
 export const Intro = () => {
